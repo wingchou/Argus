@@ -813,6 +813,7 @@ mod tests {
             windows: Vec::new(),
             process_network: false,
             local_network: LocalNetworkState::Unknown,
+            inference: None,
         }
     }
 

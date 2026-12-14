@@ -54,6 +54,7 @@
       "disk": "Disk",
       "network": "Network",
       "board": "Motherboard",
+      "model": "Model",
       "other": "Other"
     },
     "all": {
@@ -174,6 +175,11 @@
       "name": "Up time",
       "short": "Up",
       "option": "Up time"
+    },
+    "modelTokens": {
+      "name": "Inference speed",
+      "short": "Tokens",
+      "option": "Tokens per second"
     },
     "read": "R",
     "write": "W",

@@ -132,6 +132,7 @@ fn full_ring_open_expiry_and_active_ticks_avoid_whole_ring_copies() {
         process_network: false,
         local_network: Default::default(),
         windows: Vec::new(),
+        inference: None,
     };
 
     // Exact 12-tick alternating expiry/no-op probe from watch_probe.rs.

@@ -342,6 +342,7 @@ pub(super) fn generate_deterministic_snapshots() -> Vec<Snapshot> {
                     windows: Vec::new(),
                     process_network: true,
                     local_network: Default::default(),
+                    inference: None,
                 });
             }
         }

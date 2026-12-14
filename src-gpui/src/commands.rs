@@ -362,6 +362,7 @@ mod tests {
                 windows: Vec::new(),
                 process_network: false,
                 local_network: Default::default(),
+                inference: None,
             });
         }
         let live = unwrap_series(

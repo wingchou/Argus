@@ -54,6 +54,7 @@
       "disk": "Laufwerk",
       "network": "Netzwerk",
       "board": "Motherboard",
+      "model": "Modell",
       "other": "Sonstiges"
     },
     "all": {
@@ -174,6 +175,11 @@
       "name": "Betriebszeit",
       "short": "Zeit",
       "option": "Betriebszeit"
+    },
+    "modelTokens": {
+      "name": "Inferenzgeschwindigkeit",
+      "short": "Tokens",
+      "option": "Tokens pro Sekunde"
     },
     "read": "L",
     "write": "S",

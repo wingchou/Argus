@@ -559,6 +559,7 @@ mod tests {
             process_network: false,
             local_network: Default::default(),
             windows: Vec::new(),
+            inference: None,
             processes: vec![ProcessRow {
                 pid: view.pid,
                 create_time: view.create_time,

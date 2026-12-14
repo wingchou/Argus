@@ -54,6 +54,7 @@
       "disk": "磁盘",
       "network": "网络",
       "board": "主板",
+      "model": "模型",
       "other": "其他"
     },
     "all": {
@@ -174,6 +175,11 @@
       "name": "正常运行时间",
       "short": "运行",
       "option": "正常运行时间"
+    },
+    "modelTokens": {
+      "name": "推理速度",
+      "short": "推理",
+      "option": "每秒词元"
     },
     "read": "读",
     "write": "写",

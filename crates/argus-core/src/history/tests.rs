@@ -72,6 +72,7 @@ pub(super) fn snapshot(ts: i64, cpu: f32, procs: Vec<ProcessRow>) -> Snapshot {
         process_network: false,
         local_network: Default::default(),
         windows: Vec::new(),
+        inference: None,
     }
 }
 

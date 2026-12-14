@@ -43,6 +43,7 @@ fn main() {
                 windows: Vec::new(),
                 process_network: false,
                 local_network: Default::default(),
+                inference: None,
             };
             if let Some(collector) = &mut collector {
                 snapshot = collector.sample();

@@ -54,6 +54,7 @@
       "disk": "Disque",
       "network": "Réseau",
       "board": "Carte mère",
+      "model": "Modèle",
       "other": "Autres"
     },
     "all": {
@@ -174,6 +175,11 @@
       "name": "Durée de fonctionnement",
       "short": "Durée",
       "option": "Durée de marche"
+    },
+    "modelTokens": {
+      "name": "Vitesse d'inférence",
+      "short": "Tokens",
+      "option": "Tokens par seconde"
     },
     "read": "L",
     "write": "É",

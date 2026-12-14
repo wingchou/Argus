@@ -54,6 +54,7 @@
       "disk": "磁碟",
       "network": "網路",
       "board": "主機板",
+      "model": "模型",
       "other": "其他"
     },
     "all": {
@@ -174,6 +175,11 @@
       "name": "運作時間",
       "short": "運作",
       "option": "運作時間"
+    },
+    "modelTokens": {
+      "name": "推理速度",
+      "short": "推理",
+      "option": "每秒詞元"
     },
     "read": "讀",
     "write": "寫",

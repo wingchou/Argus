@@ -47,12 +47,14 @@ pub enum Metric {
     BatteryPower,
     /// Time since Windows started.
     Uptime,
+    /// Tokens a second the local model servers are generating.
+    ModelTokens,
 }
 
 impl Metric {
     /// Every metric, in the order the components page offers them and the
     /// monitors show them: by device.
-    pub const ALL: [Metric; 23] = [
+    pub const ALL: [Metric; 24] = [
         Metric::Cpu,
         Metric::CpuTemperature,
         Metric::CpuClock,
@@ -73,6 +75,7 @@ impl Metric {
         Metric::DiskTemperature,
         Metric::Network,
         Metric::BoardFan,
+        Metric::ModelTokens,
         Metric::Battery,
         Metric::BatteryPower,
         Metric::Uptime,

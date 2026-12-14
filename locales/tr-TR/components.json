@@ -54,6 +54,7 @@
       "disk": "Disk",
       "network": "Ağ",
       "board": "Anakart",
+      "model": "Model",
       "other": "Diğer"
     },
     "all": {
@@ -174,6 +175,11 @@
       "name": "Çalışma süresi",
       "short": "Süre",
       "option": "Çalışma süresi"
+    },
+    "modelTokens": {
+      "name": "Çıkarım hızı",
+      "short": "Token",
+      "option": "Saniyedeki token"
     },
     "read": "O",
     "write": "Y",

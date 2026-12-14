@@ -54,6 +54,7 @@
       "disk": "Disco",
       "network": "Rede",
       "board": "Placa-mãe",
+      "model": "Modelo",
       "other": "Outros"
     },
     "all": {
@@ -174,6 +175,11 @@
       "name": "Tempo de atividade",
       "short": "Ativ.",
       "option": "Tempo de atividade"
+    },
+    "modelTokens": {
+      "name": "Velocidade de inferência",
+      "short": "Tokens",
+      "option": "Tokens por segundo"
     },
     "read": "L",
     "write": "G",

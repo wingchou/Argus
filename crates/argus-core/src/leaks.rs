@@ -830,6 +830,7 @@ mod tests {
             process_network: false,
             local_network: Default::default(),
             windows: Vec::new(),
+            inference: None,
         };
         assert!(to_value(&snapshot).unwrap().get("leaks").is_none());
         snapshot.leaks = tracker.findings().to_vec();

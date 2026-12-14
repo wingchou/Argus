@@ -54,6 +54,7 @@
       "disk": "Disco",
       "network": "Red",
       "board": "Placa base",
+      "model": "Modelo",
       "other": "Otros"
     },
     "all": {
@@ -174,6 +175,11 @@
       "name": "Tiempo activo",
       "short": "Activo",
       "option": "Tiempo activo"
+    },
+    "modelTokens": {
+      "name": "Velocidad de inferencia",
+      "short": "Tokens",
+      "option": "Tokens por segundo"
     },
     "read": "L",
     "write": "E",

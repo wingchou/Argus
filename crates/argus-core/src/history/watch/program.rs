@@ -625,6 +625,7 @@ mod tests {
             process_network: false,
             local_network: Default::default(),
             windows: Vec::new(),
+            inference: None,
             processes: vec![crate::ProcessRow {
                 pid: std::process::id(),
                 create_time: ProcessBirthMs::from_raw(1),
@@ -647,6 +648,7 @@ mod tests {
             process_network: false,
             local_network: Default::default(),
             windows: Vec::new(),
+            inference: None,
             processes: Vec::new(),
         };
         watch.record(&snapshot).unwrap();
@@ -702,6 +704,7 @@ mod tests {
                 process_network: false,
                 local_network: Default::default(),
                 windows: vec![],
+                inference: None,
                 processes: vec![crate::ProcessRow {
                     pid,
                     create_time: birth.into(),
@@ -761,6 +764,7 @@ mod tests {
             process_network: false,
             local_network: Default::default(),
             windows: Vec::new(),
+            inference: None,
             processes: keys
                 .iter()
                 .map(|&(pid, created)| crate::ProcessRow {

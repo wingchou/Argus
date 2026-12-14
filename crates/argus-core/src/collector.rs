@@ -288,6 +288,10 @@ pub struct Snapshot {
     /// (`app_windows::windows`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub windows: Vec<crate::app_windows::TaskbarWindow>,
+    /// What the local model servers are generating (`inference.rs`); none
+    /// while none of them answers.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub inference: Option<crate::inference::InferenceStats>,
 }
 
 /// Snapshot in progress whose integrated-GPU supplement is deferred until
@@ -652,6 +656,7 @@ where
             process_network,
             local_network,
             windows,
+            inference: None,
         })
     }
 

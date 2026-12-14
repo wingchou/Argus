@@ -54,6 +54,7 @@
       "disk": "ディスク",
       "network": "ネットワーク",
       "board": "マザーボード",
+      "model": "モデル",
       "other": "その他"
     },
     "all": {
@@ -174,6 +175,11 @@
       "name": "稼働時間",
       "short": "稼働",
       "option": "稼働時間"
+    },
+    "modelTokens": {
+      "name": "推論速度",
+      "short": "推論",
+      "option": "1 秒あたりのトークン"
     },
     "read": "読",
     "write": "書",

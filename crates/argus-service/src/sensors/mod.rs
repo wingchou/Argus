@@ -452,6 +452,7 @@ mod tests {
             windows: Vec::new(),
             process_network: false,
             local_network: Default::default(),
+            inference: None,
         }
     }
 
@@ -617,6 +618,7 @@ mod tests {
             windows: Vec::new(),
             process_network: false,
             local_network: Default::default(),
+            inference: None,
         };
         client.enrich(&mut snapshot, true, SECOND, SECOND);
         let shared = client.poller.cache().clone();
@@ -745,6 +747,7 @@ mod tests {
             windows: Vec::new(),
             process_network: false,
             local_network: Default::default(),
+            inference: None,
         };
         snapshot.hardware.power.package = Some(99.0);
         snapshot.hardware.core_mhz = vec![4200, 0];
@@ -834,6 +837,7 @@ mod tests {
             windows: Vec::new(),
             process_network: false,
             local_network: Default::default(),
+            inference: None,
         };
         client.enrich(&mut snapshot, false, SECOND, SECOND);
         assert!(snapshot.hardware.cpu_sensors.is_none());
