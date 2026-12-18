@@ -112,6 +112,12 @@ pub fn administrator_status(app: &Host) -> argus_service::admin::Status {
     crate::admin::status(app)
 }
 
+/// Whether either monitor shows the local models' inference speed, told to
+/// the sampler so that its probe runs only while one does.
+pub fn set_inference_reading(app: &Host, wanted: bool) {
+    app_commands::set_inference_reading(&app.app().sampler, wanted);
+}
+
 /// Turns the administrator start on or off (`admin::set_mode`).
 pub fn set_administrator_mode(
     app: &Host,

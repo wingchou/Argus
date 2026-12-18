@@ -7,7 +7,8 @@
 use super::pages::components::{TASKBAR_STYLES, TaskbarChoice};
 use super::*;
 use crate::settings::{
-    DeskLayout, DeskStyle, DesktopMonitor, Metric, Reading, TaskbarStyle, ValueFormat, taskbar_name,
+    DeskLayout, DeskStyle, DesktopMonitor, Metric, Reading, Settings, TaskbarStyle, ValueFormat,
+    taskbar_name,
 };
 use argus_view_logic::units::ByteUnit;
 use argus_view_logic::value_format::PRESETS;
@@ -18,6 +19,24 @@ mod desk;
 
 pub(in crate::frontend) use argus_view_logic::heat::{Heat, Level};
 pub(in crate::frontend) use argus_view_logic::monitor_projection::*;
+
+/// Whether a monitor shows the local models' inference speed: the sampler's
+/// probe runs only while one does (`sync_inference_reading`).
+fn shows_inference_reading(settings: &Settings) -> bool {
+    let shows = |enabled: bool, metrics: &[Reading]| {
+        enabled
+            && metrics
+                .iter()
+                .any(|reading| reading.metric == Metric::ModelTokens)
+    };
+    shows(
+        settings.taskbar_monitor.enabled,
+        &settings.taskbar_monitor.metrics,
+    ) || shows(
+        settings.desktop_monitor.enabled,
+        &settings.desktop_monitor.metrics,
+    )
+}
 
 /// The colour of a metric's bar: its device's.
 pub(in crate::frontend) fn metric_color(metric: Metric, p: Palette) -> Hsla {
@@ -981,6 +1000,17 @@ impl Desktop {
             .collect()
     }
 
+    /// The sampler probes the local models' inference speed only while a
+    /// monitor shows that reading: told whenever the settings change, as at a
+    /// start, so that a machine that never shows it carries no probing thread
+    /// and sends no requests to any local server.
+    pub(in crate::frontend) fn sync_inference_reading(&mut self) {
+        let wanted = shows_inference_reading(&self.held.settings.settings);
+        if self.inference_reading.replace(wanted) != wanted {
+            crate::commands::set_inference_reading(&self.host, wanted);
+        }
+    }
+
     /// A monitor's metrics chosen on the components page: shown at once,
     /// in the page and by the monitor, and saved (`change_monitor`).
     pub(in crate::frontend) fn choose_metrics(
@@ -1057,6 +1087,7 @@ impl Desktop {
             );
         }
         self.sync_monitors(Some(window), cx);
+        self.sync_inference_reading();
         cx.notify();
     }
 
@@ -1090,6 +1121,7 @@ impl Desktop {
                 self.request(command, Some(Answer::Settings), meta, window, cx);
             }
         }
+        self.sync_inference_reading();
     }
 
     /// Whether changes to the monitors wait to be sent (`change_monitor`).
@@ -1827,11 +1859,33 @@ impl Desktop {
 mod tests {
     use super::{
         Gauge, Level, Part, curves_visually_equal, gauges_visually_equal, release_page_previews,
+        shows_inference_reading,
     };
-    use crate::settings::{DeskLayout, DeskStyle, Reading};
+    use crate::settings::{DeskLayout, DeskStyle, Reading, Settings};
     use gpui_kit::gpui::{RenderImage, Styled, px};
     use gpui_test::{AppContext, Context, IntoElement, Render, TestAppContext, Window, img};
     use std::sync::Arc;
+
+    #[test]
+    fn the_inference_probe_is_wanted_only_while_a_shown_monitor_reads_it() {
+        let mut settings = Settings::default();
+        settings.taskbar_monitor.enabled = false;
+        settings.desktop_monitor.enabled = false;
+        let reading = |name: &str| vec![Reading::parse(name).unwrap()];
+        // Named by a monitor that shows nothing of it, or by no monitor at all.
+        settings.taskbar_monitor.metrics = reading("modelTokens");
+        assert!(!shows_inference_reading(&settings));
+        // Either monitor showing it is enough, and no other reading wants it.
+        settings.taskbar_monitor.enabled = true;
+        assert!(shows_inference_reading(&settings));
+        settings.taskbar_monitor.enabled = false;
+        settings.desktop_monitor.metrics = reading("modelTokens");
+        assert!(!shows_inference_reading(&settings));
+        settings.desktop_monitor.enabled = true;
+        assert!(shows_inference_reading(&settings));
+        settings.desktop_monitor.metrics = reading("cpu");
+        assert!(!shows_inference_reading(&settings));
+    }
 
     struct PreviewTile(Arc<RenderImage>);
     impl Render for PreviewTile {

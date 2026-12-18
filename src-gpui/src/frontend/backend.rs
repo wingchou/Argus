@@ -384,6 +384,7 @@ impl Desktop {
                         .apply_monitor_patches(&mut self.held.settings.settings);
                     self.send_queued_monitor_changes(window, cx);
                     self.sync_monitors(Some(window), cx);
+                    self.sync_inference_reading();
                 }
                 self.command_completed(&pending.command, &pending.meta, &reply, window, cx);
                 if self.nav.page == Page::Network {

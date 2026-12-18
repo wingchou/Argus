@@ -146,6 +146,9 @@ pub enum Control {
         tray: Duration,
     },
     SetKernelSensors(bool),
+    /// Whether a monitor shows the local models' inference speed: the probe
+    /// runs only while one does, and stops as soon as none does.
+    SetInferenceReading(bool),
     /// Which process rows carry the counters only optional columns and the
     /// details pane show. With `fill`, rows that join are sampled at once
     /// rather than after an interval.
@@ -514,7 +517,10 @@ impl Sampler {
                 let mut disk = DiskClient::spawn();
                 let mut sensors = SensorClient::spawn();
                 let mut power = PowerTracker::default();
-                let inference = argus_core::inference::InferenceProbe::start();
+                // Started by the interface only while a monitor shows the
+                // readings, so that a machine with no such monitor carries
+                // no probing thread at all.
+                let mut inference: Option<argus_core::inference::InferenceProbe> = None;
                 let mut kernel_sensors = false;
                 let mut extra_counters = argus_core::ExtraCounters::Off;
                 let mut subscriber: Option<Channel<Snapshot>> = None;
@@ -552,6 +558,17 @@ impl Sampler {
                                 continue;
                             }
                             true
+                        }
+                        Ok(Control::SetInferenceReading(wanted)) => {
+                            if wanted {
+                                inference.get_or_insert_with(
+                                    argus_core::inference::InferenceProbe::start,
+                                );
+                            } else {
+                                // Dropping it stops the thread at its next tick.
+                                inference = None;
+                            }
+                            continue;
                         }
                         Ok(Control::Subscribe(ch)) => {
                             subscriber = Some(ch);
@@ -676,8 +693,9 @@ impl Sampler {
                     let logical_cpus = snapshot.system.logical_cpus;
                     power.apply(&mut snapshot.processes, logical_cpus, Instant::now());
                     // What the local model servers are generating, as the
-                    // probe last read it: no work for this thread.
-                    snapshot.inference = inference.latest();
+                    // probe last read it: no work for this thread, and
+                    // nothing at all while no monitor shows it.
+                    snapshot.inference = inference.as_ref().and_then(|probe| probe.latest());
                     let snapshot = builder.seal();
                     rules.observe(&snapshot.processes);
                     if let Some(recorder) = &mut history {

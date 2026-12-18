@@ -794,7 +794,7 @@ impl InferenceProbe {
     pub fn latest(&self) -> Option<InferenceStats> {
         #[cfg(windows)]
         {
-            return self.native.latest();
+            self.native.latest()
         }
         #[cfg(not(windows))]
         {

@@ -379,6 +379,10 @@ struct Desktop {
     /// The process rows last asked to carry the optional counters
     /// (`sync_extra_counters`).
     extra_counters: RefCell<argus_core::ExtraCounters>,
+    /// Whether the sampler was last asked to probe the local models' inference
+    /// speed (`sync_inference_reading`): it probes only while a monitor shows
+    /// that reading.
+    inference_reading: std::cell::Cell<bool>,
     snapshot_pending: bool,
     last_poll: Instant,
     last_privilege: Instant,
@@ -551,6 +555,7 @@ impl Desktop {
             paused: false,
             control_paused: false,
             extra_counters: RefCell::default(),
+            inference_reading: std::cell::Cell::new(false),
             snapshot_pending: false,
             last_poll: Instant::now() - Duration::from_secs(10),
             last_privilege: Instant::now() - Duration::from_secs(60),
@@ -733,6 +738,9 @@ impl Desktop {
                 this.composition_settled(window, cx)
             }));
         this.publish_monitor_state();
+        // The saved settings are read before any answer: a monitor that shows
+        // the local models' inference speed wants its probe from the start.
+        this.sync_inference_reading();
         this.watch_menu_window(window, cx);
         let owner = cx.weak_entity();
         this.subscriptions

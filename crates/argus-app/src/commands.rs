@@ -192,6 +192,12 @@ pub fn set_extra_counters(sampler: &Sampler, rows: argus_core::ExtraCounters, fi
     sampler.send(Control::SetExtraCounters { rows, fill });
 }
 
+/// Whether a monitor shows the local models' inference speed: the probe
+/// behind that reading runs only while one does.
+pub fn set_inference_reading(sampler: &Sampler, wanted: bool) {
+    sampler.send(Control::SetInferenceReading(wanted));
+}
+
 pub fn process_details(pid: u32, path: Option<String>) -> ProcessDetails {
     process_details_instance(pid, ProcessBirthMs::PENDING, path)
 }
